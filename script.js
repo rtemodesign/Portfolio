@@ -45,63 +45,129 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // === CORE FOCUS "TAKE & SHOW" LOGIC (DESKTOP FLIP MODAL) ===
-const focusData = {
+  const focusData = {
     crm: {
       title: 'Logistics CRM',
+      subtitle: 'B2B SaaS Platform for Cross-Department Logistics Operations',
+      overview: [
+        {
+          title: 'Cross-Department Platform.',
+          desc: 'A centralized logistics platform supporting daily operations across multiple departments.'
+        },
+        {
+          title: 'Shipment Management.',
+          desc: 'Managing shipment data, operational processes, and dispatch activities.'
+        }
+      ],
+      challenges: [
+        {
+          title: 'Data Complexity.',
+          desc: 'Large volumes of shipment data requiring efficient scanning, sorting, and filtering.'
+        },
+        {
+          title: 'Workflow Complexity.',
+          desc: 'Multi-step operational processes involving interconnected departments and tasks.'
+        }
+      ],
+      contributionLead: 'Responsible for specific product modules within a collaborative design team.',
       points: [
         {
           icon: 'Media/icons/data-heavy.svg',
-          title: 'Data-Heavy Interfaces:',
+          title: 'Data-Heavy Interfaces.',
           desc: 'Complex tables, multi-level filters, and forms for operational dispatch.'
         },
         {
           icon: 'Media/icons/info-architecture.svg',
-          title: 'Information Architecture:',
+          title: 'Information Architecture.',
           desc: 'Clear visual hierarchy for scanning and sorting massive shipment data.'
         },
         {
           icon: 'Media/icons/workflow.svg',
-          title: 'Workflow Optimization:',
+          title: 'Workflow Optimization.',
           desc: 'Structuring multi-step processes to cut daily operational friction.'
         }
       ]
     },
     driverapp: {
       title: 'Driver Mobile App',
+      subtitle: 'Mobile App for Everyday Truck Driver Operations',
+      overview: [
+        {
+          title: 'Driver Operations.',
+          desc: 'Mobile application supporting everyday logistics operations for truck drivers.'
+        },
+        {
+          title: 'Mobile Experience.',
+          desc: 'Essential workflows accessible through a dedicated mobile interface.'
+        }
+      ],
+      challenges: [
+        {
+          title: 'Mobile Usability.',
+          desc: 'Adapting operational workflows for mobile use in real-world conditions.'
+        },
+        {
+          title: 'Flow Complexity.',
+          desc: 'Making multi-step tasks clear and easy to navigate.'
+        }
+      ],
+      contributionLead: 'Full ownership of the design process, from initial concept to high-fidelity UI and prototyping.',
       points: [
         {
           icon: 'Media/icons/mobile.svg',
-          title: 'Mobile UX/UI:',
+          title: 'Mobile UX/UI.',
           desc: 'Pixel-perfect screens with structured layouts and distinct component states.'
         },
         {
           icon: 'Media/icons/concept.svg',
-          title: 'Concept to High-Fidelity:',
+          title: 'Concept to High-Fidelity.',
           desc: 'Taking the product from initial concept to a production-ready mobile interface.'
         },
         {
           icon: 'Media/icons/prototype.svg',
-          title: 'Prototyping:',
+          title: 'Prototyping.',
           desc: 'Interactive prototypes built to validate user flows and conduct usability testing.'
         }
       ]
     },
     ds: {
       title: 'Design System',
+      subtitle: 'Scalable UI Library for Maintaining and Evolving Internal Products',
+      overview: [
+        {
+          title: 'Unified UI Library.',
+          desc: 'Shared design foundation for internal products across platforms.'
+        },
+        {
+          title: 'Scalable Foundation.',
+          desc: 'Reusable patterns designed to support product growth and consistency.'
+        }
+      ],
+      challenges: [
+        {
+          title: 'Visual Consistency.',
+          desc: 'Maintaining consistent UI patterns across multiple products and interfaces.'
+        },
+        {
+          title: 'Scalability.',
+          desc: 'Supporting evolving products without duplicating design elements or creating inconsistencies.'
+        }
+      ],
+      contributionLead: 'Collaborative development as part of a cross-functional design team.',
       points: [
         {
           icon: 'Media/icons/comp-architecture.svg',
-          title: 'Component Architecture:',
+          title: 'Component Architecture.',
           desc: 'Scalable, multi-state UI elements ensuring visual consistency across platforms.'
         },
         {
           icon: 'Media/icons/variables.svg',
-          title: 'Figma Variables & Tokens:',
+          title: 'Figma Variables & Tokens.',
           desc: 'Centralized management for colors, typography, and spacing modes.'
         },
         {
           icon: 'Media/icons/documentation.svg',
-          title: 'Specs & Documentation:',
+          title: 'Specs & Documentation.',
           desc: 'Clear implementation guidelines to simplify handoff and accelerate frontend delivery.'
         }
       ]
@@ -112,7 +178,11 @@ const focusData = {
   const focusExpandedView = document.getElementById('focusExpandedView');
   const focusModalClose = document.getElementById('focusModalClose');
   const focusExpandedTitle = document.getElementById('focusExpandedTitle');
+  const focusExpandedSubtitle = document.getElementById('focusExpandedSubtitle');
   const focusExpandedImgSlot = document.getElementById('focusExpandedImgSlot');
+  const focusModalOverviewList = document.getElementById('focusModalOverviewList');
+  const focusModalChallengesList = document.getElementById('focusModalChallengesList');
+  const focusModalContributionLead = document.getElementById('focusModalContributionLead');
   const focusModalList = document.getElementById('focusModalList');
   const focusCards = document.querySelectorAll('.focus-card');
 
@@ -161,14 +231,29 @@ const focusData = {
     placeholderEl.className += ' focus-placeholder-clone';
     visual.appendChild(placeholderEl);
 
-// 4. Update modal title & icon-based points
+    // 4. Populate modal header, overview, challenges, and contribution frames
     focusExpandedTitle.textContent = data.title;
+    if (focusExpandedSubtitle) {
+      focusExpandedSubtitle.textContent = data.subtitle;
+    }
+    if (focusModalOverviewList) {
+      focusModalOverviewList.innerHTML = data.overview.map(item => `
+        <li><b>${item.title}</b> ${item.desc}</li>
+      `).join('');
+    }
+    if (focusModalChallengesList) {
+      focusModalChallengesList.innerHTML = data.challenges.map(item => `
+        <li><b>${item.title}</b> ${item.desc}</li>
+      `).join('');
+    }
+    if (focusModalContributionLead) {
+      focusModalContributionLead.textContent = data.contributionLead;
+    }
     focusModalList.innerHTML = data.points.map(pt => `
       <li class="focus-point-item">
         <img src="${pt.icon}" alt="" class="focus-point-icon" />
         <div class="focus-point-text">
-          <span class="focus-point-title">${pt.title}</span>
-          <span class="focus-point-desc">${pt.desc}</span>
+          <b>${pt.title}</b> ${pt.desc}
         </div>
       </li>
     `).join('');
@@ -273,7 +358,6 @@ const focusData = {
   // === CORE FOCUS CLICK HANDLER (DESKTOP ONLY) ===
   focusCards.forEach(card => {
     card.addEventListener('click', () => {
-      // Bypasses modal interaction on mobile viewports
       if (window.innerWidth <= 992) return;
       openFocusElement(card);
     });
@@ -296,7 +380,7 @@ const focusData = {
   // Close when clicking in background around item
   if (focusExpandedView) {
     focusExpandedView.addEventListener('click', (e) => {
-      if (e.target.closest('#focusModalLiquidFrame')) return;
+      if (e.target.closest('.focus-liquid-card') || e.target.closest('#focusExpandedNdaFrame')) return;
       closeFocusElement();
     });
   }
@@ -308,7 +392,7 @@ const focusData = {
   // Close when user continues to scroll purposefully on desktop
   window.addEventListener('wheel', (e) => {
     if (!isExpanded) return;
-    if (e.target.closest('#focusModalLiquidFrame')) return;
+    if (e.target.closest('.focus-liquid-card')) return;
 
     cumulativeScrollDelta += Math.abs(e.deltaY);
     clearTimeout(scrollResetTimer);
@@ -329,7 +413,7 @@ const focusData = {
 
   window.addEventListener('touchmove', (e) => {
     if (!isExpanded) return;
-    if (e.target.closest('#focusModalLiquidFrame')) return;
+    if (e.target.closest('.focus-liquid-card')) return;
 
     const currentY = e.touches[0].clientY;
     const diff = Math.abs(currentY - touchStartY);
