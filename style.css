@@ -978,10 +978,10 @@ a { color: var(--accent); text-decoration: none; transition: var(--transition); 
 
 .focus-liquid-card {
   grid-column: span 1;
-  background: rgba(0, 0, 0, 0.52);
+  background: rgba(70, 60, 70, 0.1);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.01);
   border-radius: var(--radius);
   padding: 1.25rem 1.4rem;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
@@ -1132,7 +1132,7 @@ a { color: var(--accent); text-decoration: none; transition: var(--transition); 
 .overview-card {
   position: relative;
   background-color: var(--bg-card);
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.01);
   border-radius: var(--radius);
   overflow: hidden;
   display: flex;
@@ -1399,10 +1399,10 @@ a { color: var(--accent); text-decoration: none; transition: var(--transition); 
   z-index: 2;
   margin: 1.5rem 1.5rem 1.5rem 0;
   padding: 2rem;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(40, 35, 40, 0.2);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.01);
   border-radius: calc(var(--radius) - 4px);
   display: flex;
   flex-direction: column;
@@ -1500,8 +1500,8 @@ a { color: var(--accent); text-decoration: none; transition: var(--transition); 
   transform: translateY(-2px) scale(1.1);
 }
 .card:hover .card-glass-holder {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.20);
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.04);
 }
 
 /* === TOOLS I USE SECTION === */
@@ -1586,10 +1586,10 @@ a { color: var(--accent); text-decoration: none; transition: var(--transition); 
 .tool-tooltip {
   position: absolute;
   top: 50%;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(70, 60, 70, 0.05);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.02);
   border-radius: 12px;
   padding: 1.1rem 1.4rem;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
