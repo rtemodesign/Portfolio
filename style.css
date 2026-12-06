@@ -17,6 +17,21 @@
   --radius: 16px;
   --transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   --scroll-progress: 0%;
+
+  /* Tier 1: Embedded Card Glass */
+  --glass-t1-bg: rgba(40, 35, 40, 0.2);
+  --glass-t1-bg-hover: rgba(55, 45, 55, 0.28);
+  --glass-t1-blur: blur(10px);
+  --glass-t1-border: 1px solid rgba(255, 255, 255, 0.01);
+  --glass-t1-border-hover: rgba(255, 255, 255, 0.04);
+  --glass-t1-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+  /* Tier 2: Floating Overlay Glass */
+  --glass-t2-bg: rgba(70, 60, 70, 0.14);
+  --glass-t2-bg-nda: rgba(25, 20, 26, 0.58);
+  --glass-t2-blur: blur(14px);
+  --glass-t2-border: 1px solid rgba(255, 255, 255, 0.02);
+  --glass-t2-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
 }
 
 * {
@@ -83,17 +98,36 @@ a { color: var(--accent); text-decoration: none; transition: var(--transition); 
   padding: 5rem 1.5rem;
 }
 
-.section-header {
+/* Unified Section Headers & Lead Paragraphs (Main Page + All Case Studies) */
+.section-header,
+.case-section-header,
+.carousel-text-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
   margin-bottom: 3rem;
 }
 
-.section-intro-text {
+.section-header h2,
+.case-section-header h2,
+.carousel-text-header h2 {
+  margin-bottom: 0;
+}
+
+.carousel-text-header {
+  width: 100%;
+  max-width: var(--max-width);
+  padding: 0 1.5rem;
+}
+
+.section-intro-text,
+.case-lead-text {
   color: var(--text-primary);
   font-weight: 400;
-  font-size: 1.05rem;
-  line-height: 1.6;
-  margin-top: 0.5rem;
-  margin-bottom: 0;
+  font-size: 1.2rem;
+  line-height: 1.65;
+  margin: 0;
+  width: 100%;
 }
 
 /* Full-width elevated diagonal section wrapper */
@@ -264,7 +298,7 @@ a { color: var(--accent); text-decoration: none; transition: var(--transition); 
   display: none !important;
 }
 
-/* Shared Buttons */
+/* Shared Action Buttons */
 .btn,
 .btn-outline-back,
 .btn-floating-external,
@@ -837,7 +871,7 @@ footer {
   transition: opacity 0.6s ease 0.16s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.16s;
 }
 
-/* Centered Separate Liquid-Glass NDA Frame Over Illustrations */
+/* Tier 2 Floating Glass (Darker NDA Pill): Centered Over Illustrations */
 .focus-expanded-nda-frame {
   position: fixed;
   top: 50%;
@@ -848,12 +882,12 @@ footer {
   justify-content: center;
   gap: 0.55rem;
   padding: 0.5rem 1.15rem;
-  background: rgba(0, 0, 0, 0.58);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: var(--glass-t2-bg-nda);
+  backdrop-filter: var(--glass-t2-blur);
+  -webkit-backdrop-filter: var(--glass-t2-blur);
+  border: var(--glass-t2-border);
   border-radius: 10px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
+  box-shadow: var(--glass-t2-shadow);
   z-index: 25;
   width: max-content;
   max-width: 90vw;
@@ -997,7 +1031,7 @@ footer {
 .focus-expanded-img-slot[data-opened="ds"] .ds-img-7  { left: 93.45%; top: 30.11%; width: 5.19%;  height: 21.45%; }
 .focus-expanded-img-slot[data-opened="ds"] .ds-img-11 { left: 96.67%; top: 54.58%; width: 3.33%;  height: 19.13%; }
 
-/* Bottom 4-Column Liquid Glass Row (1 : 1 : 2) */
+/* Tier 2 Floating Glass: Bottom 4-Column Row (1 : 1 : 2) */
 .focus-modal-cards-grid {
   position: absolute;
   bottom: 0.5rem;
@@ -1012,13 +1046,13 @@ footer {
 }
 .focus-liquid-card {
   grid-column: span 1;
-  background: rgba(70, 60, 70, 0.1);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.01);
+  background: var(--glass-t2-bg);
+  backdrop-filter: var(--glass-t2-blur);
+  -webkit-backdrop-filter: var(--glass-t2-blur);
+  border: var(--glass-t2-border);
   border-radius: var(--radius);
   padding: 1.25rem 1.4rem;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+  box-shadow: var(--glass-t2-shadow);
   display: flex;
   flex-direction: column;
   opacity: 0;
@@ -1246,23 +1280,23 @@ footer {
   display: none;
 }
 
-/* Card Glass Holder & Firefly Interactive Glow */
+/* Tier 1 Embedded Glass: Card Glass Holder & Firefly Interactive Glow */
 .card-glass-holder {
   position: relative;
   z-index: 2;
   margin: 1.5rem 1.5rem 1.5rem 0;
   padding: 2rem;
-  background: rgba(40, 35, 40, 0.2);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.01);
+  background: var(--glass-t1-bg);
+  backdrop-filter: var(--glass-t1-blur);
+  -webkit-backdrop-filter: var(--glass-t1-blur);
+  border: var(--glass-t1-border);
   border-radius: calc(var(--radius) - 4px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   flex-grow: 1;
   transition: var(--transition);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  box-shadow: var(--glass-t1-shadow);
   overflow: hidden;
 }
 .card-glass-holder::before {
@@ -1348,8 +1382,8 @@ footer {
   transform: translateY(-2px) scale(1.1);
 }
 .card:hover .card-glass-holder {
-  background: rgba(255, 255, 255, 0.02);
-  border-color: rgba(255, 255, 255, 0.04);
+  background: var(--glass-t1-bg-hover);
+  border-color: var(--glass-t1-border-hover);
 }
 
 /* --- 2.5 Tools I Use Section --- */
@@ -1425,17 +1459,17 @@ footer {
   display: none;
 }
 
-/* Liquid Glass Tooltip Base (Desktop) */
+/* Tier 2 Floating Glass: Tooltip Base (Desktop) */
 .tool-tooltip {
   position: absolute;
   top: 50%;
-  background: rgba(70, 60, 70, 0.05);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.02);
+  background: var(--glass-t2-bg);
+  backdrop-filter: var(--glass-t2-blur);
+  -webkit-backdrop-filter: var(--glass-t2-blur);
+  border: var(--glass-t2-border);
   border-radius: 12px;
   padding: 1.1rem 1.4rem;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  box-shadow: var(--glass-t2-shadow);
   z-index: 200;
   pointer-events: none;
   opacity: 0;
@@ -1470,7 +1504,7 @@ footer {
   font-weight: 700;
   color: #ffffff;
   margin-bottom: 0.75rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   padding-bottom: 0.4rem;
   opacity: 0;
   transform: translateY(6px);
@@ -1670,15 +1704,8 @@ footer {
 .case-section {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
   width: 100%;
   max-width: 1200px;
-}
-.case-lead-text {
-  font-size: 1.2rem;
-  line-height: 1.7;
-  color: var(--text-primary);
-  width: 100%;
 }
 
 /* --- 3.2 Project Overview 3-Card Grid & Metal Shining Sheen --- */
@@ -1687,20 +1714,19 @@ footer {
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
   width: 100%;
-  margin-top: 1.5rem;
 }
 .overview-card {
   position: relative;
   background-color: var(--bg-card);
-  border: 1px solid rgba(255, 255, 255, 0.01);
+  border: var(--glass-t1-border);
   border-radius: var(--radius);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   padding: 2.25rem 2rem;
   min-height: 340px;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: var(--glass-t1-blur);
+  -webkit-backdrop-filter: var(--glass-t1-blur);
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
   cursor: default;
 }
@@ -1826,15 +1852,6 @@ footer {
   align-items: center;
   overflow: hidden;
 }
-.carousel-text-header {
-  width: 100%;
-  max-width: 1200px;
-  padding: 0 1.5rem;
-  margin-bottom: 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
 .carousel-stage {
   position: relative;
   width: 100%;
@@ -1942,7 +1959,6 @@ body.sierra-page .case-hero-wrapper {
   flex-direction: column;
   gap: 2.5rem;
   width: 100%;
-  margin-top: 1rem;
 }
 .screenshot-item-full {
   width: 100%;
@@ -1959,7 +1975,7 @@ body.sierra-page .case-hero-wrapper {
 .case-action-center {
   display: flex;
   justify-content: center;
-  margin-top: 2rem;
+  margin-top: 2.5rem;
 }
 
 
@@ -1983,7 +1999,7 @@ body.fleetpro-page .case-hero-wrapper {
 .uikit-group {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 .uikit-group h3 {
   font-size: 1.8rem;
@@ -1993,7 +2009,7 @@ body.fleetpro-page .case-hero-wrapper {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  margin-top: 0.5rem;
+  margin-top: 0.75rem;
   width: 100%;
 }
 .uikit-stacked-media img {
@@ -2008,7 +2024,7 @@ body.fleetpro-page .case-hero-wrapper {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
-  margin-top: 0.5rem;
+  margin-top: 0.75rem;
   width: 100%;
 }
 .uikit-grid-two img {
@@ -2026,7 +2042,7 @@ body.fleetpro-page .case-hero-wrapper {
   align-items: center;
   justify-content: center;
   width: 100%;
-  padding: 2rem 0;
+  padding: 1rem 0 2rem;
   position: relative;
 }
 .new-page-card {
@@ -2063,7 +2079,6 @@ body.fleetpro-page .case-hero-wrapper {
   grid-template-columns: 1fr 1fr;
   gap: 2.5rem;
   width: 100%;
-  margin-top: 1rem;
 }
 .outcome-column {
   display: flex;
@@ -2151,7 +2166,18 @@ body.fleetpro-page .case-hero-wrapper {
   /* --- Global & Shared Mobile Adjustments --- */
   h2 { font-size: 3rem; line-height: 1.1; }
   .section, .section-hero, .contact-section-clean { padding: 0 1.25rem 2.5rem; }
-  .section-header { margin-bottom: 1.5rem; }
+
+  .section-header,
+  .case-section-header,
+  .carousel-text-header {
+    margin-bottom: 1.5rem;
+    gap: 0.6rem;
+  }
+  .section-intro-text,
+  .case-lead-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
   .custom-list li { text-align: left; }
 
   .header-cv-btn { display: none !important; }
@@ -2447,7 +2473,7 @@ body.fleetpro-page .case-hero-wrapper {
     font-weight: 700;
   }
 
-  /* --- Main Page: Mobile Featured Case Studies Cards --- */
+  /* --- Main Page: Mobile Featured Case Studies Cards (Tier 1 Embedded Glass) --- */
   .card-full { grid-template-columns: 1fr; }
   .cards-grid-two { grid-template-columns: 1fr; }
   .cards-grid, .cards-grid-two { gap: 1.5rem; }
@@ -2513,12 +2539,12 @@ body.fleetpro-page .case-hero-wrapper {
     gap: 0.5rem;
     margin: 0 1.25rem 1.25rem;
     padding: 0.85rem;
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.10);
+    background: var(--glass-t1-bg);
+    backdrop-filter: var(--glass-t1-blur);
+    -webkit-backdrop-filter: var(--glass-t1-blur);
+    border: var(--glass-t1-border);
     border-radius: calc(var(--radius) - 4px);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    box-shadow: var(--glass-t1-shadow);
     color: #FBCCFF;
     font-size: 1.05rem;
     font-weight: 700;
@@ -2533,10 +2559,11 @@ body.fleetpro-page .case-hero-wrapper {
     height: 20px;
   }
   .btn-learn-more:active {
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--glass-t1-bg-hover);
+    border-color: var(--glass-t1-border-hover);
   }
 
-  /* --- Main Page: Mobile Tools I Use Accordion --- */
+  /* --- Main Page: Mobile Tools I Use Accordion (Tier 1 Embedded Glass) --- */
   .tools-columns-grid {
     grid-template-columns: 1fr;
     gap: 2.5rem;
@@ -2601,9 +2628,12 @@ body.fleetpro-page .case-hero-wrapper {
     opacity: 1 !important;
     visibility: visible !important;
     padding: 0 1.1rem !important;
-    background: rgba(255, 255, 255, 0.04) !important;
-    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    background: var(--glass-t1-bg) !important;
+    backdrop-filter: var(--glass-t1-blur) !important;
+    -webkit-backdrop-filter: var(--glass-t1-blur) !important;
+    border: var(--glass-t1-border) !important;
     border-radius: 12px !important;
+    box-shadow: var(--glass-t1-shadow) !important;
     overflow: hidden !important;
     clip-path: none !important;
     transition: border-color 0.35s ease, background-color 0.35s ease !important;
@@ -2641,7 +2671,7 @@ body.fleetpro-page .case-hero-wrapper {
     transform: rotate(180deg);
   }
   .tool-card-item.expanded .tooltip-title {
-    border-bottom-color: rgba(255, 255, 255, 0.12) !important;
+    border-bottom-color: rgba(255, 255, 255, 0.06) !important;
   }
   .tool-card-item.expanded .tooltip-list {
     max-height: 220px;
@@ -2650,8 +2680,8 @@ body.fleetpro-page .case-hero-wrapper {
     padding-bottom: 0.85rem !important;
   }
   .tool-card-item.expanded .tool-tooltip {
-    background: rgba(255, 255, 255, 0.08) !important;
-    border-color: rgba(255, 255, 255, 0.25) !important;
+    background: var(--glass-t1-bg-hover) !important;
+    border-color: var(--glass-t1-border-hover) !important;
   }
 
   /* --- Main Page: Mobile Contacts --- */
