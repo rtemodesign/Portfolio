@@ -1332,7 +1332,7 @@ footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.75rem; 
+  margin-bottom: 0.1rem; 
 }
 
 /* Card Tags / Chips */
@@ -1344,14 +1344,14 @@ footer {
   margin-bottom: 1.25rem;
 }
 .card-tag {
-  font-size: 0.8rem;
+  font-size: 0.6rem;
   font-weight: 400;
   color: #FBCCFF;
-  background-color: #27082A;
-  border: 1px solid #420647;
+  background-color: #191519;
+  border: 1px solid #201720;
   text-transform: uppercase;
-  padding: 0.35rem 0.65rem;
-  border-radius: 8px;
+  padding: 0.3rem 0.6em;
+  border-radius: 6px;
   letter-spacing: 0.5px;
   line-height: 1.2;
 }
